@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:linear-gradient(135deg,#ffd6e8,#fff1f7);
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Floating hearts background */
+#heart-bg{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  z-index:-1;
+}
+
+.bg-heart{
+  position:absolute;
+  font-size:22px;
+  animation:floatUp linear infinite;
+  opacity:0.7;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+
+/* Sections */
+section{
+  display:none;
+  height:100vh;
+  padding:60px 20px;
+  position:relative;
+}
+
+section.active{
+  display:block;
+}
+
+/* LARGE TEXT STYLING */
+h1{
+  color:#b30059;
+  font-size:52px;
+  margin-bottom:20px;
+}
+
+h2{
+  color:#b30059;
+  font-size:40px;
+  margin-bottom:20px;
+}
+
+p{
+  color:#b30059;
+  font-size:24px;
+  line-height:1.6;
+  max-width:900px;
+  margin:0 auto 25px auto;
+}
+
+/* Buttons larger */
+button{
+  padding:18px 36px;
+  border:none;
+  border-radius:35px;
+  font-size:22px;
+  cursor:pointer;
+  margin:15px;
+  background:#ff4d88;
+  color:white;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.08);
+}
+
+/* Slide animation */
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1.5s ease;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Animated name */
+.name{
+  font-size:70px;
+  animation:pop 2s ease forwards;
+}
+
+@keyframes pop{
+  0%{opacity:0;transform:scale(0.5);}
+  100%{opacity:1;transform:scale(1);}
+}
+
+/* Explosion particles */
+.particle{
+  position:fixed;
+  font-size:28px;
+  pointer-events:none;
+  z-index:9999;
+  transition:transform 1.8s ease-out, opacity 2s ease-out;
+}
+
+/* No button */
+#noBtn{
+  position:absolute;
+}
+
+/* Video styling */
+#loveVideo{
+  border-radius:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+  opacity:0;
+  transition:opacity 1.5s ease;
+}
+
+/* Responsive */
+@media(max-width:600px){
+  h1{font-size:36px;}
+  h2{font-size:28px;}
+  p{font-size:18px;}
+  .name{font-size:48px;}
+  button{font-size:18px;padding:14px 24px;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="heart-bg"></div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<section class="active">
+  <h1>Hey Baby 💕</h1>
+  <p>I made something special just for you…</p>
+  <button onclick="next()">Continue 💌</button>
+</section>
+
+<!-- PAGE 2 -->
+<section>
+  <h2>My Favorite Person 🌸</h2>
+  <p id="romantic" class="fade">
+    Every smile of yours makes my world brighter ✨
+  </p>
+
+  <img src="photo1.jpeg" width="250">
+  <img src="photo2.jpeg" width="250">
+  <img src="photo3.jpeg" width="250">
+  <img src="photo4.jpeg" width="250">
+  <img src="photo5.jpeg" width="250">
+  <br>
+  <button onclick="next()">Next 💖</button>
+</section>
+
+<!-- PAGE 3 -->
+<section>
+  <h2>Okay Baby 😳</h2>
+  <p>I have something important to ask you…</p>
+  <button onclick="next()">I'm ready 💗</button>
+</section>
+
+<!-- PAGE 4 -->
+<section>
+  <h1>Will you be my Valentine,</h1>
+  <h1 class="name">Baby 💘</h1>
+  <p>— Yours always, Su 💞</p>
+  <button onclick="yes()">YES 💖</button>
+  <button id="noBtn">NO 🙈</button>
+</section>
+
+<!-- PAGE 5 -->
+<section>
+  <h1>Baby… 💗</h1>
+  <p>
+    Today, tomorrow and every day,<br>
+    I choose you.<br><br>
+    Forever yours,<br>
+    <strong>Su ❤️</strong>
+  </p>
+
+  <!-- Autoplay Video -->
+  <video id="loveVideo" autoplay muted loop playsinline width="100%" style="max-width:450px; margin-top:10px;">
+    <source src="video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</section>
+
+<script>
+let index=0;
+let sections=document.querySelectorAll("section");
+let music=document.getElementById("music");
+
+function next(){
+  sections[index].classList.remove("active");
+  index++;
+  sections[index].classList.add("active");
+  music.play();
+
+  if(index===1){
+    setTimeout(()=>{
+      document.getElementById("romantic").classList.add("show");
+    },200);
+  }
+}
+
+/* Explosion and show last page video */
+function yes(){
+  sections[index].classList.remove("active");
+  index++;
+  sections[index].classList.add("active");
+
+  // Play video with fade-in
+  let video = document.getElementById("loveVideo");
+  if(video){
+    video.play();
+    setTimeout(()=> video.style.opacity="1", 200); // fade in
+  }
+
+  let centerX=window.innerWidth/2;
+  let centerY=window.innerHeight/2;
+
+  for(let i=0;i<220;i++){
+    let particle=document.createElement("div");
+    particle.className="particle";
+    particle.innerHTML=Math.random()>0.5?"💗":"🎉";
+    particle.style.left=centerX+"px";
+    particle.style.top=centerY+"px";
+
+    document.body.appendChild(particle);
+
+    let angle=Math.random()*2*Math.PI;
+    let distance=Math.random()*500+100;
+
+    let x=Math.cos(angle)*distance;
+    let y=Math.sin(angle)*distance;
+
+    setTimeout(()=>{
+      particle.style.transform=`translate(${x}px,${y}px)`;
+      particle.style.opacity="0";
+    },10);
+
+    setTimeout(()=>{ particle.remove(); },2000);
+  }
+}
+
+/* Floating background hearts */
+let bg=document.getElementById("heart-bg");
+
+function createBgHeart(){
+  let heart=document.createElement("div");
+  heart.className="bg-heart";
+  heart.innerHTML="💗";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(Math.random()*6+6)+"s";
+  bg.appendChild(heart);
+  setTimeout(()=>heart.remove(),9000);
+}
+
+setInterval(createBgHeart,500);
+
+/* No button escape */
+let noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+  let maxX = window.innerWidth - noBtn.offsetWidth;
+  let maxY = window.innerHeight - noBtn.offsetHeight;
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+});
+</script>
+
+</body>
+</html>
